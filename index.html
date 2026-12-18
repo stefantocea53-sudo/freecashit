@@ -1,1 +1,635 @@
-a
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guadagna soldi giocando</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 35%, rgba(0, 199, 77, 0.28) 0%, rgba(0, 160, 60, 0.12) 30%, transparent 65%),
+      linear-gradient(180deg, #0d0f1a 0%, #0a0b14 50%, #080910 100%);
+    background-attachment: fixed;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body > * { position: relative; z-index: 1; }
+
+  .page-wrapper {
+    width: 100%;
+    max-width: 420px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 10px;
+    padding-bottom: 140px;
+  }
+
+  /* Hero Card */
+  .hero-card {
+    background: linear-gradient(180deg, rgba(0, 199, 77, 0.08) 0%, rgba(0, 199, 77, 0.02) 100%);
+    border: 1px solid rgba(0, 199, 77, 0.15);
+    border-radius: 20px;
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .app-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .app-icon svg {
+    width: 52px;
+    height: 52px;
+  }
+
+  .rating-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 199, 77, 0.1);
+    border: 1px solid rgba(0, 199, 77, 0.25);
+    border-radius: 100px;
+    padding: 7px 15px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .stars {
+    color: #facc15;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .rating-score {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .rating-divider {
+    color: rgba(255,255,255,0.3);
+  }
+
+  .rating-source {
+    color: #00C74D;
+    font-weight: 600;
+  }
+
+  .rating-count {
+    color: rgba(255,255,255,0.6);
+  }
+
+  .hero-title {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+
+  .hero-title .green {
+    color: #00C74D;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.45;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 14px;
+    max-width: 320px;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 199, 77, 0.08);
+    border: 1px solid rgba(0, 199, 77, 0.2);
+    border-radius: 100px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .live-dot {
+    width: 10px;
+    height: 10px;
+    background: #00C74D;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 199, 77, 0.5); }
+    50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(0, 199, 77, 0); }
+  }
+
+  .live-count {
+    color: #00C74D;
+    font-weight: 700;
+  }
+
+  /* Game Card */
+  .game-card {
+    background: rgba(0, 199, 77, 0.04);
+    border: 1px solid rgba(0, 199, 77, 0.12);
+    border-radius: 20px;
+    padding: 16px 20px 18px;
+  }
+
+  .game-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .game-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .game-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 20%;
+    border-radius: 16px;
+  }
+
+  .game-info h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .game-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 6px;
+  }
+
+  .game-rating .stars {
+    font-size: 12px;
+  }
+
+  .game-rating .tag {
+    color: rgba(255,255,255,0.45);
+  }
+
+  .game-pay {
+    font-size: 20px;
+    font-weight: 800;
+    color: #00C74D;
+  }
+
+  .how-it-works {
+    margin-top: 14px;
+  }
+
+  .how-it-works h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 14px;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 199, 77, 0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #00C74D;
+    flex-shrink: 0;
+  }
+
+  .step-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* Stats Bar */
+  .stats-bar {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    display: flex;
+    padding: 24px 0;
+  }
+
+  .stat {
+    flex: 1;
+    text-align: center;
+    position: relative;
+  }
+
+  .stat:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 36px;
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .stat-value {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+
+  .stat-value .star {
+    color: #facc15;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* Disclaimer */
+  .disclaimer {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.35);
+    padding: 0 8px;
+  }
+
+  .legal-links {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+
+  .legal-links a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+  }
+
+  .legal-links a:hover {
+    color: rgba(255,255,255,0.7);
+  }
+
+  .legal-links .dot {
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* Sticky Footer */
+  .sticky-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, transparent 0%, #0a0a0a 30%);
+    padding: 20px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+  }
+
+  .available-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .available-text .dot {
+    width: 8px;
+    height: 8px;
+    background: #00C74D;
+    border-radius: 50%;
+  }
+
+  .store-buttons {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .store-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+  }
+
+  .store-btn:active {
+    transform: scale(0.97);
+  }
+
+  .store-btn.apple {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #fff;
+  }
+
+  .store-btn.google {
+    background: #00C74D;
+    border: 1px solid #00C74D;
+    color: #000;
+  }
+
+  .store-btn .small-text {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  .store-btn .big-text {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .store-btn .text-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+  }
+
+  .store-btn svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+
+/* ===== OFFER POPUP ===== */
+.offer-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.82);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.offer-overlay.active { display: flex; }
+
+.offer-modal {
+  background: linear-gradient(145deg, #12142a, #0d0f1e);
+  border: 1px solid rgba(0,199,77,0.35);
+  border-radius: 20px;
+  padding: 32px 24px 28px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(0,199,77,0.18);
+  animation: popIn .25s ease-out;
+}
+@keyframes popIn {
+  from { transform: scale(.88); opacity:0; }
+  to   { transform: scale(1);   opacity:1; }
+}
+.offer-modal .lock-icon { font-size: 48px; margin-bottom: 12px; display: block; }
+.offer-modal h2 { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 10px; line-height: 1.3; }
+.offer-modal p { font-size: 14px; color: rgba(255,255,255,0.72); margin-bottom: 24px; line-height: 1.6; }
+.offer-modal .offer-count { color: #00c74d; font-weight: 700; }
+.offer-modal .cta-btn {
+  display: block; width: 100%; padding: 15px 20px;
+  background: linear-gradient(135deg, #00c74d, #00a03c);
+  color: #fff; font-size: 16px; font-weight: 700;
+  border: none; border-radius: 12px; cursor: pointer;
+  text-decoration: none; transition: transform .15s, box-shadow .15s;
+}
+.offer-modal .cta-btn:active { transform: scale(.97); }
+
+</style>
+
+<style>
+#devicePage{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:20px;text-align:center}
+#devicePage h1{font-size:26px;line-height:1.2;margin-bottom:8px;color:#fff;padding:0 10px}
+.device-btn{padding:18px 24px;font-size:19px;font-weight:600;border-radius:14px;border:none;cursor:pointer;width:100%;max-width:300px;background:#00C74D;color:#000;box-shadow:0 4px 20px rgba(0, 199, 77,0.25)}
+.device-btn:active{transform:scale(0.97)}
+#mainPage{display:none}
+</style>
+</head>
+<body><div id='devicePage'><h1>Quale dispositivo usi?</h1><button class='device-btn' id='iosBtn'>🍎 iPhone (iOS)</button><button class='device-btn' id='androidBtn'>🤖 Android</button></div><div id='mainPage'>
+
+<div class="page-wrapper">
+
+  <!-- Hero Card -->
+  <div class="hero-card">
+    <div class="app-icon">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAIAAAD6XpeDAAAQAElEQVR4Aeydf4xc1XXHz8zbWe+yu9jEP4gNlIAN5docckEoKCV1INAoaRyUBLWNqBqhVolK1Ia2+SM/Kn40+dGotHGapqlCqULNj4TQEIEUAoRgwNiYxNgQMHaCDRSDMV7b+312Z/fN+5x79u3O2jtjKXeeM3fOufec7znnzJ27K5xd0jnl3ChXjyqd0qO6qPRudcp3qlUupdpVqhXXiLO8EfGqVOY1rpC54nUR67w53ynz5dJdkesVJUeU5Rz9EWdHREWK5xzzELPPOWeP8Ba55ZZzzjl+Jh7HsbI4cnx86rqVE5Nz1q2bPHVl5bTV1+r6DRvOOcf+qVOnzpkzZ8GCBXPnzj399NNnzZo1Y8YMnKlTp7a0tHR0dHR3dy9evHjlypVr1qx56KGHduzYcfTo0WPHjh06dOj5558/efLkK6+88uabb37wwQcff/zxZ599dvbs2VOnTp06dWrFihXd3d3d3d3nnXfe/Pnzjz/++La2tubm5iiKgiB+YT6zAzO2gAABAASURBVOxBAz/3cz/35z//8/d///c/+MEPfvjDH373u9/97ne/+5WvfOWqq6665JJLWltbW1padOOOO+6Ye+65n/zkJx944IEXXnjhtddee+ONN44cObJjx47t27e/9NJLL7744u7du3fv3v3uu+++9957e/fuffnll1944YVnn3326aefXr9+/ccee+yyyy774he/+P73v/8f//Efa9eu/dSnPrVx48bPf/7zX/jCFx577LGHHnro8ccfv/vuu5944omVK1fecMMNl19++ec+97kLLrjgoosuWrZs2bJly9asWfPXf/3Xzz777JYtW3bs2LF///533313x44d27dvf/7557ds2bJmzZo33nhj48aNl19++YIFC26++eZnn312/fr1F1100U033TQyMjI8PLxw4cJLLrnk+uuvX7NmzUMPPfTYY4/ddtttI0aMuOqqq1asWLFkyZJrr712+fLlY8aMGTdu3Ic+9KGLL774a1/72saNG9977713333311577bOf/ezg4OBtt932ta99bWhoaOnSpf39/SNGjBg5cuTEiRM//OEP/+pXv/rlL3/5xRdffOWVV7Zt2/bwww+PGzdu9OjRo0ePHj169EUXXTR37tzFixevXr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n3kVHzrvw8DkXHl2wbN+Ryw5d8Mn9n/vSrq9/40Nf+/qHv/aD3/zOzz/19d9+6nu//swPf/PpH/7Ds9//p2d+9W+v//Tf3/jJn7z18j9c+8ynXz5x8h9m3nt/+d33lj5+9z0ff/zxZ37ql//6j+I/7/zn9vfv/+t//cePvHDf+Y/u/vyvHnj9xj+rGH6s9a9rNUuaH9u6/bX3jp44Qt55441PfP6DP3zzpCvv/v39/+Pmd/7iH7/6o+e/dPdnNzz9r6/+7Z+v+/K9f/mFh574w/s/8hf//PIDd938sz99cvtDv7v31r/5/j/ulbEnFqrfeKelz17+9NFHz7hr9fPzLvzd77768z++62/OO+cHl9zy6wtP3H3phU9eetGPL7/sN1ddeffVV9199bX3rLnmgauvv3/9+p9ee+39l1xy33vv/fiqq+5bs+beSy996M47H7nkkvvWrLln7dp7Lrnk/jVr7lm9+u6rrrp37dp7Vq+++9JL77vkkrt37ry7u/t7r7xy75o1965Zc/c11/x82bJ777337ksvvW/Fins/+MF7V6y49+Mfv2ft2nvWrr1n7dp71qy5e+3ae9asuXvNmrvXrLl7zZq7V626Z82au9euvWfNmrs3bLh706a7V6++Z+3auy+66J7Vq+9es+aetWvvvuaae9euvXvdunvOP//uT3zi7nXr7l679p5bbrl7y5a716y5e+PGu9etu/vSS+++9NK7N2y4e9eue6666p5t2+7eufOeK664+7LL7rnvvrvPPvueTZvumTv3ns2b79myxd1yy90nT97zu9/dc/jw3U8/vedPf7rn5pv3bN9+zzvv3LN+/T2vvXbPxRfvOX78npkz97zyyj2tre+bOHHP88/vmThxT1PTnpdf3nPqqXtmztzz6qt7Tjttz6WX7hkd3TN//p7f/W7Pxz6256ij9vz5n+95//09CxbsMWbPpk17Pv7xPaWlew4e3PPlL+/5zGf2DA3t+e1v96xZs+exx/acc86eU0/d8/jje0455dBHP/qlX/ziyLe/fWTJkiMnTx756Ee/9JGPHPnbvz2yefORLVuOLFly5Pzzj5xzzpFzzz1ywQVHLrvsyCWXHDnvvCMjI0eGh4+cfvqRc889ct55R84998g55xw555wjAwNHxowZGQAA+n9JREFUjO0OHzlXRkfPvOCCM3/+8zMvuOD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" style="width:80px;height:80px;border-radius:18px;display:block;">
+    </div>
+
+    <div class="rating-badge">
+      <span class="stars">★★★★★</span>
+      <span class="rating-score">4.7</span>
+      <span class="rating-divider">·</span>
+      <span class="rating-source">App Store</span>
+      <span class="rating-count">(50K+ recensioni)</span>
+    </div>
+
+    <h1 class="hero-title">
+      Vieni pagato<br><span class="green">per giocare</span>
+    </h1>
+
+    <p class="hero-desc">
+      Guadagna soldi veri giocando, completando attività e testando app. Sempre prelevabile – senza importo minimo.
+    </p>
+
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      <span><span class="live-count" id="liveCount">1,844</span> utenti stanno guadagnando ora</span>
+    </div>
+  </div>
+
+  <!-- Game Card -->
+  <div class="game-card">
+    <div class="game-header">
+      <div class="game-icon">
+        <img src="data:image/jpeg;base64,PLACEHOLDER_GAME_ICON_BASE64" alt="Block Blast" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+      </div>
+      <div class="game-info">
+        <h3>Block Blast</h3>
+        <div class="game-rating">
+          <span class="stars">★★★★★</span>
+          <span>4.8</span>
+          <span class="tag">· Più votato</span>
+        </div>
+        <div class="game-pay">Paga: $250/ora</div>
+      </div>
+    </div>
+
+    <div class="how-it-works">
+      <h4>COME FUNZIONA</h4>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Ricevi $10 gratis alla registrazione</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Gioca e completa attività</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Prelievo tramite PayPal, Visa o Cripto</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-value">$50M+</div>
+      <div class="stat-label">PAGATO</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">4.7<span class="star">★</span></div>
+      <div class="stat-label">VALUTAZIONE APP</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" style="color:#00C74D;">$10</div>
+      <div class="stat-label">ALLA REGISTRAZIONE</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Sticky Footer -->
+<div class="sticky-footer">
+  <div style="font-size:16px;font-weight:700;color:rgba(255,255,255,0.85);text-align:center;">Inizia ora e guadagna soldi</div>
+  <div class="store-buttons">
+    <a href="#" class="store-btn apple">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      <div class="text-col">
+        <span class="small-text">Scarica su</span>
+        <span class="big-text">App Store</span>
+      </div>
+    </a>
+    <a href="#" class="store-btn google">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92z" fill="#4285F4"/><path d="M17.09 8.362l-3.297 3.638L17.09 15.638 21.457 13.12a1 1 0 0 0 0-1.74L17.09 8.362z" fill="#FBBC04"/><path d="M3.61 1.814L13.793 12l3.297-3.638L5.886 1.054a1.003 1.003 0 0 0-2.276.76z" fill="#34A853"/><path d="M3.61 22.186L17.09 15.638 13.793 12 3.61 22.186z" fill="#EA4335"/></svg>
+      <div class="text-col">
+        <span class="small-text">Disponibile su</span>
+        <span class="big-text">Google Play</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<script>
+  // Animate the live count randomly
+  function animateCount() {
+    const el = document.getElementById('liveCount');
+    const base = 1840;
+    const variation = Math.floor(Math.random() * 15);
+    el.textContent = (base + variation).toLocaleString();
+  }
+  setInterval(animateCount, 3000);
+</script>
+
+
+</div><script>
+function startLanding(d){window.selectedDevice=d;document.getElementById('devicePage').style.display='none';document.getElementById('mainPage').style.display='block';}
+document.getElementById('iosBtn').onclick=()=>startLanding('ios');
+document.getElementById('androidBtn').onclick=()=>startLanding('android');
+
+// Store buttons redirect directly to href
+</script>
+<!-- Offer unlock popup -->
+<div class="offer-overlay" id="offerOverlay">
+  <div class="offer-modal">
+    <span class="lock-icon"><img src="data:image/png;base64,PLACEHOLDER_LOCK_ICON_BASE64" style="width:72px;height:72px;object-fit:contain;margin-bottom:12px;border-radius:14px;" alt="Block Blast"></span>
+    <h2>Sblocca Block Blast!</h2>
+    <div class="age-tag" style="display:inline-block;margin-bottom:14px;padding:5px 12px;background:rgba(0,199,77,0.15);border:1px solid rgba(0,199,77,0.4);border-radius:20px;color:#00c74d;font-size:12px;font-weight:700;letter-spacing:.3px;">✓ Seleziona 21+ per pagamenti migliori</div>
+    <p>Completa <span class="offer-count">da 3 a 5 offerte</span> per ottenere l'accesso gratuito a <strong>Block Blast</strong> e inizia a guadagnare soldi oggi!</p>
+    <a href="https://giftclick.org/?offer_id=5081&aff_id=210658&s1=ita&openExternalBrowser=1" class="cta-btn" id="modalCTA">Mostra le offerte &rarr;</a>
+  </div>
+</div>
+
+<script>
+  // Intercept store buttons -> show popup
+  document.querySelectorAll('.store-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('offerOverlay').classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
